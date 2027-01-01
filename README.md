@@ -228,6 +228,12 @@ Start with `bpfix-bench/README.md` for the benchmark contract and
 `docs/evaluation/bpfix-bench-llm-repair-eval.md` for the reported raw-log versus
 BPFix-diagnostic results.
 
+`scripts/export-hf-datasets.py <out>` packs the main75 split and the
+`bpfix-empirical` corpus into two Hugging Face dataset folders (JSON Lines plus
+a dataset card each); run `scripts/restore-empirical-fixtures.sh` first so the
+empirical rows carry their replay verifier logs. The GitHub tree stays the
+source of truth.
+
 The default `bpfix` CLI uses the verifier-log parser from `bpfanalysis`.
 Object/CFG analysis is behind the `object-analysis` Cargo feature; that path
 uses `libbpf-sys` and the `vendor/libbpf` submodule for BPF instruction and
